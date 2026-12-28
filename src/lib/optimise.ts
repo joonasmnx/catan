@@ -6,7 +6,7 @@
 //   swap two whole producing tiles (terrain and token together).
 // Deserts never move: their place is drawn uniformly at random by the solver,
 // so the optimiser cannot herd them to one spot (it would pick the centre).
-// A move is kept only if every hard rule around the touched hexes still holds
+// A move is kept only if every hard rule still holds
 // and the score passes the acceptance test. Acceptance is threshold accepting
 // (Dueck & Scheuer, 1990): a simulated-annealing variant that accepts any move
 // that is worse by less than a threshold falling linearly to zero. It needs no
@@ -14,7 +14,7 @@
 
 import { DESERT, type Mode } from './components';
 import { fastScore, metrics, type Metrics } from './score';
-import { hexOk, redSpreadOk, type Layout } from './rules';
+import { hexOk, numbersDistinctOk, redSpreadOk, type Layout } from './rules';
 import type { Rng } from './prng';
 
 export const BUDGET: Record<Mode, number> = { '4': 12000, '6': 16000 };
@@ -41,7 +41,7 @@ export function optimise(mode: Mode, start: Layout, rng: Rng, budget = BUDGET[mo
     if (swapTok) swap(cur.token, a, b);
     if (swapTer) swap(cur.terrain, a, b);
 
-    let accept = hexOk(mode, cur, a) && hexOk(mode, cur, b) && redSpreadOk(cur);
+    let accept = hexOk(mode, cur, a) && hexOk(mode, cur, b) && redSpreadOk(cur) && numbersDistinctOk(cur);
     let next = curScore;
     if (accept) {
       next = fastScore(mode, cur);

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DESERT } from '../../src/lib/components';
 import { generate } from '../../src/lib/board';
 import { geometry } from '../../src/lib/geometry';
-import { redCounts, redSpreadOk, violations, type Layout } from '../../src/lib/rules';
+import { numbersDistinctOk, redCounts, redSpreadOk, violations, type Layout } from '../../src/lib/rules';
 
 const clone = (l: Layout): Layout => ({ terrain: [...l.terrain], token: [...l.token] });
 
@@ -52,6 +52,23 @@ describe('hard rules', () => {
     const target = l.terrain.findIndex((t, h) => t === l.terrain[reds[0]] && !reds.includes(h));
     [l.token[reds[1]], l.token[target]] = [l.token[target], l.token[reds[1]]];
     expect(violations('4', l).some((v) => v.kind === 'red-spread')).toBe(true);
+  });
+
+  it('never gives a resource the same number twice, and catches a board that does', () => {
+    for (const mode of ['4', '6'] as const) {
+      for (let seed = 1; seed <= 200; seed++) {
+        const b = generate(mode, seed);
+        expect(numbersDistinctOk(b.layout)).toBe(true);
+        expect(numbersDistinctOk(b.start.layout)).toBe(true);
+      }
+    }
+    // Give two wood tiles the same number by swapping in the twin of the first one’s number.
+    const l = clone(board.layout);
+    const [a, b] = l.terrain.map((t, h) => (t === 0 ? h : -1)).filter((h) => h >= 0);
+    const twin = l.token.findIndex((t, h) => h !== a && t === l.token[a]);
+    [l.token[b], l.token[twin]] = [l.token[twin], l.token[b]];
+    expect(numbersDistinctOk(l)).toBe(false);
+    expect(violations('4', l).some((v) => v.kind === 'repeat-number')).toBe(true);
   });
 
   it('catches a token on the desert and wrong counts', () => {

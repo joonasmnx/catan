@@ -105,6 +105,7 @@ function renderBalance(b: Board) {
       !broken.has('red-spread'),
       b.mode === '4' ? 'The four 6s and 8s are on four different resources' : 'Every resource has a 6 or an 8, and none has more than two',
     ) +
+    check(!broken.has('repeat-number'), 'No resource has the same number twice') +
     check(!broken.has('wrong-counts'), `Official pieces: ${spec.terrainCounts.reduce((a, c) => a + c, 0)} tiles, ${spec.tokens.length} numbers, ${spec.ports.length} harbours`);
 }
 
