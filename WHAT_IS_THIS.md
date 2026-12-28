@@ -13,12 +13,11 @@ same board, on any device, even offline. No server, no database, no login.
    (two each of 2 and 12, three of the rest), 11 harbours. Source: the 5–6 Player Extension
    rulebook's component list (the extension adds 11 hexes and 2 harbours to the base game).
    Harbours are fixed, as printed on the frame: both modes follow the owner's reference
-   images edge for edge, and unit tests lock them. The 4-player board is drawn flat-top in
-   columns and the 5–6 board pointy-top in rows, each matching its reference.
+   images edge for edge, and unit tests lock them. Both boards are drawn pointy-top in rows.
 3. **Hard rules, valid by construction.** A seeded PRNG (xoshiro128\*\*) drives randomised
    backtracking: deserts are placed uniformly at random, then terrain and numbers are placed hex by
    hex, never breaking: no touching same resource, no touching 6/8, no touching equal numbers,
-   and the 6s and 8s shared evenly across resources (4 players: on four different resources;
+   no resource with the same number twice (touching or not), and the 6s and 8s shared evenly across resources (4 players: on four different resources;
    5–6 players: every resource has one, a single resource has two).
 4. **Balance by maths.** `pips(n) = 6 − |7 − n|`, `P(n) = pips/36`. The score (lower is fairer):
    - **start spots, 40%:** simulate the setup draft (each pick takes the best free corner under the
@@ -58,6 +57,7 @@ of position won; the no-touching rule already keeps same resources apart, and th
 | --- | --- |
 | `src/lib/` | All logic, pure functions: `geometry`, `components`, `prng`, `solver`, `rules`, `score`, `optimise`, `board` |
 | `src/ui/board-svg.ts`, `src/ui/tile-art.ts` | Draws a board as SVG, with illustrated tiles made of flat shapes |
+| `src/ui/explain.ts` | The two explanations beside the board: Simple and Maths |
 | `src/main.ts` | The page: URL codes, share, save image, print |
 | `vite.config.ts` | Build, plus the generated offline service worker |
 | `tests/` | Unit, property and e2e tests |

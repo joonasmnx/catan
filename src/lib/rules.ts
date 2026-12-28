@@ -15,6 +15,7 @@ export type Violation =
   | { kind: 'same-number'; hexes: [number, number] }
   | { kind: 'token-on-desert' | 'missing-token'; hex: number }
   | { kind: 'red-spread'; counts: number[] }
+  | { kind: 'repeat-number'; hexes: [number, number] }
   | { kind: 'wrong-counts'; detail: string };
 
 /** True when hexes a and b may sit next to each other. */
@@ -45,6 +46,23 @@ export function redSpreadOk(layout: Layout): boolean {
   return Math.max(...c) - Math.min(...c) <= 1;
 }
 
+/**
+ * No resource has the same number on two of its tiles, touching or not. Always
+ * possible: a resource has at most 6 tiles and there are 10 different numbers.
+ */
+export function numbersDistinctOk(layout: Layout): boolean {
+  const { terrain, token } = layout;
+  const seen = [0, 0, 0, 0, 0]; // per resource, one bit per number
+  for (let h = 0; h < terrain.length; h++) {
+    const t = terrain[h];
+    if (t === DESERT) continue;
+    const bit = 1 << token[h];
+    if (seen[t] & bit) return false;
+    seen[t] |= bit;
+  }
+  return true;
+}
+
 /** Check only the pairs that touch hex h. */
 export function hexOk(mode: Mode, layout: Layout, h: number): boolean {
   const { terrain, token } = layout;
@@ -66,6 +84,13 @@ export function violations(mode: Mode, layout: Layout): Violation[] {
     if (token[a] !== 0 && token[a] === token[b]) out.push({ kind: 'same-number', hexes: [a, b] });
   }
   if (!redSpreadOk(layout)) out.push({ kind: 'red-spread', counts: redCounts(layout) });
+  for (let a = 0; a < terrain.length; a++) {
+    for (let b = a + 1; b < terrain.length; b++) {
+      if (terrain[a] !== DESERT && terrain[a] === terrain[b] && token[a] !== 0 && token[a] === token[b]) {
+        out.push({ kind: 'repeat-number', hexes: [a, b] });
+      }
+    }
+  }
   terrain.forEach((t, h) => {
     if (t === DESERT && token[h] !== 0) out.push({ kind: 'token-on-desert', hex: h });
     if (t !== DESERT && token[h] === 0) out.push({ kind: 'missing-token', hex: h });

@@ -59,10 +59,10 @@ describe('svg', () => {
 });
 
 describe('4-player harbours match the printed frame', () => {
-  // Reference: the user's frame image, flat-top, clockwise from the top.
-  const expected = ['2:1 Ore', '3:1', '2:1 Brick', '3:1', '2:1 Grain', '2:1 Wool', '3:1', '2:1 Wood', '3:1'];
+  // Reference: the owner's photo of the rulebook's setup picture, clockwise from the top left.
+  const expected = ['3:1', '2:1 Wool', '3:1', '3:1', '2:1 Brick', '2:1 Wood', '3:1', '2:1 Grain', '2:1 Ore'];
 
-  it('draws each harbour at its spot, clockwise from the top, on every board', () => {
+  it('draws each harbour at its spot, clockwise from the top left, on every board', () => {
     for (const seed of [1, 2, 3, 999, 0xdeadbeef]) {
       const svg = boardSvg(generate('4', seed));
       const ports = [...svg.matchAll(/<g class="port" transform="translate\(([-\d.]+),([-\d.]+)\)">(.*?)<\/g>/g)].map((m) => ({
@@ -73,9 +73,9 @@ describe('4-player harbours match the printed frame', () => {
       expect(ports.map((p) => p.label)).toEqual(expected);
       // Angle around the board centre, measured clockwise from straight up.
       const angle = (p: { x: number; y: number }) => ((Math.atan2(p.x, -p.y) * 180) / Math.PI + 360) % 360;
-      const angles = ports.map(angle);
-      expect(angles[0] < 5 || angles[0] > 355).toBe(true); // ore sits straight above the top hills
-      for (let i = 2; i < angles.length; i++) expect(angles[i]).toBeGreaterThan(angles[i - 1]);
+      expect(angle(ports[0])).toBeGreaterThan(270); // the first 3:1 is upper left
+      const turned = ports.map((p) => (angle(p) - angle(ports[0]) + 360) % 360);
+      for (let i = 1; i < turned.length; i++) expect(turned[i]).toBeGreaterThan(turned[i - 1]);
       // Same spots on every board: only tiles and numbers change.
       expect(ports.map((p) => `${p.x},${p.y}`)).toEqual(
         [...boardSvg(generate('4', 1)).matchAll(/<g class="port" transform="translate\(([-\d.]+),([-\d.]+)\)">/g)].map((m) => `${m[1]},${m[2]}`),
@@ -134,4 +134,10 @@ describe('5–6 player harbours match the printed frame', () => {
     expect(geo.ports.map((p) => order.indexOf(key(...p.vertices)))).toEqual([0, 3, 7, 12, 15, 18, 21, 24, 27, 30, 33]);
     expect(geo.hexes[geo.ports[0].hex]).toEqual({ q: 0, r: -3 });
   });
+});
+
+it('the 5–6 frame is the 4-player frame plus the extension’s wool and 3:1 harbours', () => {
+  const types = (mode: '4' | '6') => MODES[mode].ports.map((p) => p.resource ?? '3:1');
+  // Extension pieces: the second wool (6th) and the 3:1 at the left corner (10th).
+  expect(types('6').filter((_, i) => i !== 5 && i !== 9)).toEqual(types('4'));
 });

@@ -1,7 +1,7 @@
 {
   "mode": "6",
   "seeds": 10000,
-  "msPerBoard": 26.0819049208,
+  "msPerBoard": 15.6402579092,
   "violationCount": 0,
   "badBoards": 0,
   "unique": 10000,
@@ -12,47 +12,47 @@
     "p": 0.8098627232449195
   },
   "exchangeability": {
-    "chi": 225.71577230492184,
+    "chi": 237.8411191726661,
     "df": 240,
-    "p": 0.7372197254037842,
-    "minP": 0.0021218762966902505,
+    "p": 0.5272576475410667,
+    "minP": 0.004917681042826749,
     "tests": 210
   },
   "countTest": {
     "positions": 30,
-    "minP": 3.78125175615196e-8,
-    "significantAt001": 5,
-    "maxDev": 0.018233333333333327,
-    "maxDevAt": "hex 19, terrain 4"
+    "minP": 8.9640933564894e-9,
+    "significantAt001": 6,
+    "maxDev": 0.018833333333333327,
+    "maxDevAt": "hex 21, terrain 3"
   },
   "score": {
     "random": {
-      "mean": 4384.5534,
-      "median": 4358,
-      "p95": 5400,
-      "worst": 6474,
-      "best": 2172
+      "mean": 4250.0196,
+      "median": 4210,
+      "p95": 5252,
+      "worst": 6368,
+      "best": 2166
     },
     "optimised": {
-      "mean": 1305.2136,
-      "median": 1240,
-      "p95": 1716,
-      "worst": 2192,
-      "best": 456
+      "mean": 1504.9718,
+      "median": 1548,
+      "p95": 1870,
+      "worst": 2500,
+      "best": 610
     }
   },
   "metricMeans": {
     "random": {
-      "startSpread": 4.408,
-      "productionSpread": 6.9095,
-      "hotPairs": 8.2061,
+      "startSpread": 4.4374,
+      "productionSpread": 5.9308,
+      "hotPairs": 8.1822,
       "sameResourceNear": 24.1503
     },
     "optimised": {
-      "startSpread": 1.0967,
-      "productionSpread": 1.0443,
-      "hotPairs": 4.082,
-      "sameResourceNear": 23.6612
+      "startSpread": 1.4196,
+      "productionSpread": 1.0757,
+      "hotPairs": 4.3509,
+      "sameResourceNear": 23.624
     }
   }
 }
