@@ -54,27 +54,16 @@
         </section>
 
         <section class="panel balance" aria-labelledby="balance-h">
-          <h2 id="balance-h">How it’s balanced</h2>
-          <p id="method"></p>
-
-          <table class="compare">
-            <caption class="sr-only">This board against the random board it started from</caption>
-            <thead>
-              <tr><th scope="col">Measure</th><th scope="col" class="num">Random start</th><th scope="col" class="num">This board</th></tr>
-            </thead>
-            <tbody id="compare"></tbody>
-          </table>
-
-          <h3>Production per resource</h3>
-          <p class="note">Pips are how many of the 36 possible dice rolls pay that resource.</p>
-          <ul class="production" id="production"></ul>
-
-          <h3>Starting spots</h3>
-          <p id="spots"></p>
-          <ol class="picks" id="picks" aria-label="Value of each pick in the setup"></ol>
-
-          <h3>Rules checked on this board</h3>
-          <ul class="checks" id="checks"></ul>
+          <div class="balance-head">
+            <h2 id="balance-h">How it works</h2>
+            <fieldset class="segmented" id="level">
+              <legend class="sr-only">Explanation</legend>
+              <label><input type="radio" name="level" value="simple" autocomplete="off" checked /><span>Simple</span></label>
+              <label><input type="radio" name="level" value="maths" autocomplete="off" /><span>Maths</span></label>
+            </fieldset>
+          </div>
+          <div id="simple"></div>
+          <div id="maths" hidden></div>
         </section>
       </div>
     </main>

@@ -1,7 +1,6 @@
 // The board as a graph.
 //
-// Hexes use axial coordinates (q, r), laid out pointy-top here; a flat-top
-// board is the same lattice turned 30° when drawn. Corners live on an exact
+// Hexes use axial coordinates (q, r), drawn pointy-top. Corners live on an exact
 // integer lattice: a hex centre is at (X, Y) = (2q + r, 3r) and its six corners
 // are offset by CORNER_OFFSETS. Pixel position is (X * √3/2, Y / 2) for unit
 // hex size. Keeping vertices as integers means no floating-point keys.

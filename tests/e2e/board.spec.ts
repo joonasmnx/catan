@@ -104,3 +104,30 @@ test('an unknown code falls back to a new board with a note', async ({ page }) =
   await expect(tiles(page)).toHaveCount(19);
   await expect(page.locator('#status')).toContainText('not recognised');
 });
+
+test('explains the board in plain words, and in maths that adds up', async ({ page }) => {
+  await page.goto('/?b=4-3KHYPXQ');
+  await expect(page.locator('#simple')).toBeVisible();
+  await expect(page.locator('#maths')).toBeHidden();
+  await expect(page.locator('#production li')).toHaveCount(5);
+  await expect(page.locator('#production li').first()).toContainText('4, 6, 10, 12');
+
+  await page.getByRole('radio', { name: 'Maths' }).check();
+  await expect(page.locator('#simple')).toBeHidden();
+  await expect(page.locator('#maths')).toBeVisible();
+  await noHorizontalScroll(page);
+  // The worked sum must equal the score it states, in both modes.
+  const sumHolds = async () => {
+    const [terms, total] = (await page.locator('#sum').innerText()).split(' = ');
+    const sum = terms.split(' + ').reduce((a, t) => a + t.split('·').map(Number).reduce((x, y) => x * y), 0);
+    expect(sum).toBe(Number(total.replace(/,/g, '')));
+  };
+  await sumHolds();
+
+  // The choice stays when a new board is made.
+  await page.getByRole('radio', { name: '5–6 players' }).check();
+  await expect(tiles(page)).toHaveCount(30);
+  await expect(page.locator('#maths')).toBeVisible();
+  await sumHolds();
+  await noHorizontalScroll(page);
+});

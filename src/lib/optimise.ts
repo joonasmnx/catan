@@ -19,7 +19,7 @@ import type { Rng } from './prng';
 
 export const BUDGET: Record<Mode, number> = { '4': 12000, '6': 16000 };
 /** Starting threshold, in score units (below one hot pair or one pip of start spread). */
-const THRESHOLD0 = 60;
+export const THRESHOLD0 = 60;
 
 export function optimise(mode: Mode, start: Layout, rng: Rng, budget = BUDGET[mode]): { layout: Layout; metrics: Metrics } {
   const cur: Layout = { terrain: [...start.terrain], token: [...start.token] };

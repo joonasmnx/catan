@@ -37,8 +37,6 @@ export interface ModeSpec {
   tokens: readonly number[];
   /** Harbours in clockwise order around the frame. */
   ports: readonly PortSpec[];
-  /** How the board is drawn: flat-top hexes in columns (the lattice turned 30°), or pointy-top hexes in rows. */
-  orientation: 'flat' | 'pointy';
 }
 
 
@@ -49,22 +47,21 @@ export const MODES: Record<Mode, ModeSpec> = {
     players: 4,
     terrainCounts: [4, 4, 4, 3, 3, 1],
     tokens: [2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12],
-    // The printed frame, from the user's reference image (flat-top, columns
-    // 3-4-5-4-3), clockwise from the top. Axial directions: (0,-1) top,
-    // (1,-1) upper right, (1,0) lower right, (0,1) bottom, (-1,1) lower left,
-    // (-1,0) upper left. 4 generic + one 2:1 per resource.
+    // The printed frame, from the owner's photo of the rulebook's setup picture
+    // (rows 3-4-5-4-3), clockwise from the top left. Axial directions: (1,0)
+    // right, (1,-1) upper right, (0,-1) upper left, (-1,0) left, (-1,1) lower
+    // left, (0,1) lower right. 4 generic + one 2:1 per resource.
     ports: [
-      { resource: 'mountains', at: { q: 0, r: -2, dir: [0, -1] } },
-      { resource: null, at: { q: 1, r: -2, dir: [1, -1] } },
-      { resource: 'hills', at: { q: 2, r: -1, dir: [1, -1] } },
+      { resource: null, at: { q: 0, r: -2, dir: [0, -1] } },
+      { resource: 'pasture', at: { q: 1, r: -2, dir: [1, -1] } },
+      { resource: null, at: { q: 2, r: -1, dir: [1, -1] } },
       { resource: null, at: { q: 2, r: 0, dir: [1, 0] } },
-      { resource: 'fields', at: { q: 1, r: 1, dir: [0, 1] } },
-      { resource: 'pasture', at: { q: -1, r: 2, dir: [0, 1] } },
+      { resource: 'hills', at: { q: 1, r: 1, dir: [0, 1] } },
+      { resource: 'forest', at: { q: -1, r: 2, dir: [0, 1] } },
       { resource: null, at: { q: -2, r: 2, dir: [-1, 1] } },
-      { resource: 'forest', at: { q: -2, r: 1, dir: [-1, 0] } },
-      { resource: null, at: { q: -1, r: -1, dir: [-1, 0] } },
+      { resource: 'fields', at: { q: -2, r: 1, dir: [-1, 0] } },
+      { resource: 'mountains', at: { q: -1, r: -1, dir: [-1, 0] } },
     ],
-    orientation: 'flat',
   },
   '6': {
     mode: '6',
@@ -94,7 +91,6 @@ export const MODES: Record<Mode, ModeSpec> = {
       { resource: null, at: { q: -3, r: 0, dir: [-1, 1] } },
       { resource: 'mountains', at: { q: -2, r: -1, dir: [-1, 0] } },
     ],
-    orientation: 'pointy',
   },
 };
 
